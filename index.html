@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -254,14 +254,8 @@
         <span class="card-header-title">השראה</span>
       </div>
       <div class="card-body">
-        <div class="field">
-          <label>הדמות שהכי משפיעה עליכם</label>
-          <input type="text" id="f-influence-who" placeholder="שם אדם, דמות, הוגה דעות..." />
-          <div style="font-size:12px;color:#888;margin-top:6px;display:flex;align-items:center;gap:5px;">
-            <i class="ti ti-photo" style="font-size:14px;"></i>
-            GPT יבקש תמונה של הדמות הזו לפני שיתחיל ליצור
-          </div>
-        </div>
+
+        <div class="field"><label>הדמות שהכי משפיעה עליכם</label><input type="text" id="f-influence-who" placeholder="שם אדם, דמות, הוגה דעות..." /></div>
         <div class="field"><label>מה הדמות המשפיעה הייתה אומרת עליכם?</label><textarea id="f-influence-say" placeholder="כתבו בגוף ראשון של הדמות..."></textarea></div>
         <div class="field"><label>מהי ההשראה המרכזית שלכם?</label><textarea id="f-inspiration" placeholder="רגע, סיפור, ערך שמניע אתכם..."></textarea></div>
       </div>
@@ -292,17 +286,6 @@
       <span id="success-text"></span>
     </div>
 
-    <div class="instructions">
-      <div class="instructions-title"><i class="ti ti-info-circle"></i> איך משתמשים?</div>
-      <ul class="steps">
-        <li><span class="step-num">1</span> מלאו את כל השדות בשאלון</li>
-        <li><span class="step-num">2</span> העתיקו או הורידו את הפרומפט</li>
-        <li><span class="step-num">3</span> פתחו את GPT והדביקו את הפרומפט</li>
-        <li><span class="step-num">4</span> GPT יבקש תמונות — ספקו אותן</li>
-        <li><span class="step-num">5</span> קבלו אינפוגרפיקה מאוירת אישית!</li>
-      </ul>
-    </div>
-
   </div>
 
   <div style="text-align:center;padding:2rem 0 0.5rem;font-size:12px;color:#aaa;font-family:'Heebo',sans-serif;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -329,9 +312,9 @@
       document.getElementById('f-trophy').value = 'על סבלנות אינסופית';
       document.getElementById('f-credo').value = 'אני מאמינה שכל אדם צומח כשמתייחסים אליו באמון ובסבלנות';
       document.getElementById('f-motto').value = 'לחיות בסקרנות';
+      document.getElementById('f-inspiration').value = 'הדוגמה האישית של ההורים שלי, שלימדו אותי שאפשר להתחיל מאפס';
       document.getElementById('f-influence-who').value = 'אמא שלי';
       document.getElementById('f-influence-say').value = 'הייתה אומרת שאני הילדה הכי חזקה שהיא מכירה';
-      document.getElementById('f-inspiration').value = 'הדוגמה האישית של ההורים שלי, שלימדו אותי שאפשר להתחיל מאפס';
       document.getElementById('f-plans').value = 'לטייל בצפון עם המשפחה, ולהתחיל קורס ציור';
     }
 
@@ -357,41 +340,37 @@
       const plans = val('f-plans');
 
       const hasInfluence = whoInfluence !== '[לא מולא]';
-
-      const stopBlock = `⚠️ עצור — אל תיצור תמונה עדיין!
-לפני שאתה מתחיל, שאל את המשתמש בזו אחר זו והמתן לתשובות:
-1. "כדי ליצור את האינפוגרפיקה אני זקוק לתמונת פנים שלך — האם תוכל לצרף אחת?"${hasInfluence ? `
-2. "ראיתי שכתבת שהדמות המשפיעה עליך היא ${whoInfluence} — האם תרצה לצרף תמונה שלה?"` : ''}
-רק לאחר קבלת כל התשובות — התחל ליצור.${hasInfluence ? `
-אם צורפה תמונה של ${whoInfluence} — השתמש בה עם דמיון מקסימלי. אם לא — צייר את הדמות כסילואט סכמטי וכללי בלבד, ללא פנים מסוימות.` : ''}
+      const stopBlock = hasInfluence ? `🚫 לפני שתתחיל ליצור — שאל:
+"ראיתי שכתבת שהדמות המשפיעה עליך היא ${whoInfluence} — האם תרצה לצרף תמונה שלה?"
+המתן לתשובה. אם צורפה תמונה — השתמש בה עם דמיון מקסימלי. אם לא — צייר את הדמות כסילואט סכמטי בלבד.
 
 ---
 
-`;
+` : '';
 
       return { name, text: `${stopBlock}צור אינפוגרפיקה מאוירת של האדם המופיע בתמונה המצורפת, בעיצוב של יומן סקיצות אישי (Sketchbook).
 
 סגנון ויזואלי:
-סקיצה חופשית, היפר-מפורטת, המשלבת רישומי דיו, צבעי מים ושרבוטים (Doodles), על גבי רקע לבן נקי לחלוטין, כאילו מדובר בדפי סקיצות של מאייר מקצועי.
+איור עשיר ומפורט, המשלב קווים נקיים עם צבעי מים עדינים על רקע לבן. סגנון sketchbook illustration מלוטש — מלא תוכן ועושר ויזואלי, אך מסודר ולא כאוטי.
 
 מבנה העיצוב:
-פזר את האלמנטים בצורה א-סימטרית וחופשית על פני הקנבס.
+מלא את כל שטח הקנבס בצורה א-סימטרית ועשירה — אין להשאיר אזורים ריקים גדולים.
 כלול:
-• דיוקן פנים גדול אחד
+• דיוקן פנים גדול אחד בפינה עליונה
 • צור תמונות מחמיאות במיוחד, הוסף פילטר יופי לכל האיורים
-• איור גוף מלא של הדמות
-• 3-5 גרסאות צ'יבי חמודות של אותה דמות
-• סצנות קטנות הממחישות רגעים מרכזיים מחיי האדם
-• פתקים בסגנון "Notes to Self"
-• ציטוטים מרכזיים מתוך המידע שסופק
-• אובייקטים, תחביבים, סמלים וכלים המזוהים עם האדם
-• חיצים, עננים, כוכבים, לבבות, מדבקות ואלמנטים מאוירים הקשורים באופן ישיר לעולמו/ה של האדם
+• איור גוף מלא של הדמות — ממוקם בצד (לא ישירות מתחת לדיוקן הפנים)
+• 3 גרסאות צ'יבי חמודות של אותה דמות, פזורות בפינות ובאזורים שונים
+• איורים קטנים המייצגים כל תחביב, עיסוק ורגע חשוב — מצוירים בפירוט
+• סצנות קטנות הממחישות את הרגעים המרכזיים שסופקו (ללא שכפול דמות האדם)
+• פתקים בסגנון "Notes to Self" עם תוכן מהמידע שסופק
+• ציטוטים מרכזיים בגופן בולט
+• אובייקטים, סמלים וכלים המזוהים עם האדם — מצוירים בפירוט
+• אלמנטים דקורטיביים עדינים (לבבות, כוכבים, פרחים, חיצים) — ממלאים חללים
 
 כלל חשוב: אל תוסיף אלמנטים אקראיים. כל פרט חזותי חייב לנבוע ישירות מהמידע שסופק.
 
 המידע על האדם:
 שם: ${name}
-גיל: ${age}
 עיסוק: ${role}
 תחביבים: ${hobby}
 הרגע המשמעותי ביותר: ${moment}
@@ -400,9 +379,9 @@
 על מה מקבל/ת גביע ומדליה: ${trophy}
 האני מאמין: ${credo}
 המוטו: ${motto}
-הדמות המשפיעה: ${whoInfluence}
+${hasInfluence ? `הדמות המשפיעה: ${whoInfluence}
 מה הייתה אומרת: ${whatSay}
-ההשראה המרכזית: ${inspiration}
+` : ''}ההשראה המרכזית: ${inspiration}
 תכניות קרובות: ${plans}
 
 הוראות טכניות:
@@ -416,7 +395,7 @@
 • מרווח פנימי אחיד מכל הצדדים
 • כל האלמנטים בתוך המרווחים, ללא גלישה לשוליים
 
-Ultra Detailed | Sketchbook Infographic | Clean White Background | A4 Portrait | Equal Margins | High Resemblance To Source Photo | Readable Hebrew Typography | Museum Quality Illustration` };
+Clean Illustrated Infographic | Minimal Linework | Soft Watercolor Accents | Airy White Background | Editorial Illustration Style | Not Cluttered | A4 Portrait | Equal Margins | High Resemblance To Source Photo | Readable Hebrew Typography` };
     }
 
     function showSuccess(text) {
@@ -427,9 +406,9 @@ Ultra Detailed | Sketchbook Infographic | Clean White Background | A4 Portrait |
     }
 
     function copyPrompt() {
-      const { text } = buildPrompt();
+      const { name, text } = buildPrompt();
       navigator.clipboard.writeText(text).then(() => {
-        showSuccess('הפרומפט הועתק! פתחו את GPT והדביקו — הוא ישאל לפני שיתחיל.');
+        showSuccess(`הפרומפט הועתק! הדביקו אותו ב־GPT וצרפו תמונה של ${name}.`);
       });
     }
 
