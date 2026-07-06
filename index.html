@@ -398,11 +398,11 @@ ${hasInfluence ? `הדמות המשפיעה: ${whoInfluence}
 Clean Illustrated Infographic | Minimal Linework | Soft Watercolor Accents | Airy White Background | Editorial Illustration Style | Not Cluttered | A4 Portrait | Equal Margins | High Resemblance To Source Photo | Readable Hebrew Typography` };
     }
 
-    function showSuccess(text) {
+    function showSuccess(text, persistent) {
       document.getElementById('success-text').textContent = text;
       const msg = document.getElementById('success-msg');
       msg.style.display = 'flex';
-      setTimeout(() => msg.style.display = 'none', 6000);
+      if (!persistent) setTimeout(() => msg.style.display = 'none', 6000);
     }
 
     function copyPrompt() {
@@ -423,7 +423,7 @@ Clean Illustrated Infographic | Minimal Linework | Soft Watercolor Accents | Air
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showSuccess('הקובץ הורד! פתחו את GPT והדביקו — הוא ישאל לפני שיתחיל.');
+      showSuccess(`קובץ הטקסט הורד! העלו אותו ל־GPT וצרפו תמונה של ${name}.`, true);
     }
   </script>
 </body>
