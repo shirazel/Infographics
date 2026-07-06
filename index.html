@@ -194,10 +194,6 @@
       </div>
       <h1>שאלון אינפוגרפיקה אישית</h1>
       <p>מלאו את הפרטים וקבלו פרומפט מוכן ליצירת האינפוגרפיקה שלכם</p>
-      <button onclick="fillDemo()" style="margin-top:12px;background:none;border:1px solid #c9c4f0;color:#534ab7;font-size:12px;font-family:inherit;padding:6px 14px;border-radius:20px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">
-        <i class="ti ti-wand" style="font-size:14px;"></i>
-        מילוי דוגמה לבדיקה
-      </button>
     </div>
 
     <div class="card">
@@ -301,23 +297,6 @@
   </div>
 
   <script>
-    function fillDemo() {
-      document.getElementById('f-name').value = 'מיכל כהן';
-      document.getElementById('f-age').value = '34';
-      document.getElementById('f-role').value = 'מעצבת גרפית ואמא לשתי בנות';
-      document.getElementById('f-hobby').value = 'ציור, טיולים בטבע, אפיית לחם בשבת';
-      document.getElementById('f-moment').value = 'הרגע שהבת הראשונה שלי נולדה, והטיול הראשון שלי לחוץ לארץ בגיל 20';
-      document.getElementById('f-others-say').value = 'שאני האדם שתמיד אפשר לסמוך עליו, ושיש לי חוש הומור טוב';
-      document.getElementById('f-secret').value = 'ניגנתי בכינור 10 שנים ועדיין יודעת לנגן כמה יצירות בעל פה';
-      document.getElementById('f-trophy').value = 'על סבלנות אינסופית';
-      document.getElementById('f-credo').value = 'אני מאמינה שכל אדם צומח כשמתייחסים אליו באמון ובסבלנות';
-      document.getElementById('f-motto').value = 'לחיות בסקרנות';
-      document.getElementById('f-inspiration').value = 'הדוגמה האישית של ההורים שלי, שלימדו אותי שאפשר להתחיל מאפס';
-      document.getElementById('f-influence-who').value = 'אמא שלי';
-      document.getElementById('f-influence-say').value = 'הייתה אומרת שאני הילדה הכי חזקה שהיא מכירה';
-      document.getElementById('f-plans').value = 'לטייל בצפון עם המשפחה, ולהתחיל קורס ציור';
-    }
-
     function val(id) {
       const el = document.getElementById(id);
       return el ? el.value.trim() || '[לא מולא]' : '[לא מולא]';
